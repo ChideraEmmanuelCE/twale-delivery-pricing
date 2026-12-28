@@ -1,6 +1,6 @@
 import React,{useEffect,useState}from'react';
 import{createRoot}from'react-dom/client';
-import{ArrowRight,ArrowUpRight,Package,Wallet,Clock,Navigation,Menu,UserRound,Truck,ShieldCheck,Route,Check,MapPin,Headphones,Settings,Users,ChartNoAxesCombined,LogOut,Plus,Search,ChevronRight,Box,Map, X}from'lucide-react';
+import{ArrowRight,ArrowUpRight,Package,Wallet,Clock,Navigation,Menu,UserRound,Truck,ShieldCheck,Route,Check,MapPin,Headphones,Settings,Users,ChartNoAxesCombined,Globe2,LogOut,Plus,Search,ChevronRight,Box,Map, X}from'lucide-react';
 import'./style.css';
 const money=n=>'₦'+Math.round(n).toLocaleString('en-NG');
 const publicLinks=[['/','Home'],['/services','Services'],['/how-it-works','How it works'],['/pricing','Pricing'],['/about','About']];
