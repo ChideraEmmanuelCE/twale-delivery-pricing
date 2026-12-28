@@ -30,7 +30,30 @@ function App(){
  const title=path.split('/').filter(Boolean).pop()?.replace(/-/g,' ')||'Home';
  const notify=t=>{setNotice(t);setTimeout(()=>setNotice(''),3500)};
  const bookingPayload=()=>({pickup_address:from,dropoff_address:to,package_type:packageType,package_description:packageDescription.trim(),recipient_name:recipientName.trim(),recipient_phone:recipientPhone.trim()});
- const requestDeliveryQuote=async()=>{if(!packageDescription.trim()||packageDescription.trim().length<5){notify('Add a clear package description (at least 5 characters).');return}if(!recipientName.trim()||recipientName.trim().length<2){notify('Enter the recipient’s full name.');return}if(!/^\+?[0-9][0-9\s()-]{7,28}$/.test(recipientPhone.trim())){notify('Enter a valid recipient phone number.');return}setAuthBusy(true);try{const{data,error}=await supabase.functions.invoke('create-delivery',{body:{...bookingPayload(),action:'quote'}});if(error)throw error;if(data?.error)throw new Error(data.error);if(!data?.quote)throw new Error('Twale could not prepare your fare estimate.');setDeliveryQuote(data.quote);setBookingStep('review')}catch(error){notify(error.message||'Could not calculate your delivery fare.')}finally{setAuthBusy(false)}};
+ const requestDeliveryQuote=async()=>{
+  if(!supabase){notify('Twale is not connected to its delivery service. Refresh the page and try again.');return}
+  if(!from.trim()||!to.trim()){notify('Enter both pickup and drop-off addresses.');return}
+  if(!packageDescription.trim()||packageDescription.trim().length<5){notify('Add a clear package description (at least 5 characters).');return}
+  if(!recipientName.trim()||recipientName.trim().length<2){notify('Enter the recipient’s full name.');return}
+  if(!/^\\+?[0-9][0-9\\s()-]{7,28}$/.test(recipientPhone.trim())){notify('Enter a valid recipient phone number, including the country code.');return}
+  setAuthBusy(true);
+  try{
+   const{data:{session},error:sessionError}=await supabase.auth.getSession();
+   if(sessionError)throw sessionError;
+   if(!session?.access_token)throw new Error('Your sign-in session has expired. Sign in again to calculate your fare.');
+   const{data,error}=await supabase.functions.invoke('create-delivery',{body:{...bookingPayload(),action:'quote'}});
+   if(error){
+    let detail='';
+    try{const response=error.context;if(response&&typeof response.clone==='function'){const payload=await response.clone().json();detail=payload?.error||payload?.message||''}}catch{}
+    throw new Error(detail||error.message||'The fare service could not calculate this route. Please check the addresses and try again.');
+   }
+   if(data?.error)throw new Error(data.error);
+   if(!data?.quote||!Number.isFinite(Number(data.quote.fare_amount)))throw new Error('The fare service returned an incomplete estimate. Please try again.');
+   setDeliveryQuote(data.quote);
+   setBookingStep('review');
+  }catch(error){notify(error.message||'Could not calculate your delivery fare.')}
+  finally{setAuthBusy(false)}
+ };
  const createOrder=async()=>{if(!deliveryQuote){notify('Review your delivery fare before confirming.');return}setAuthBusy(true);try{const{data,error}=await supabase.functions.invoke('create-delivery',{body:{...bookingPayload(),action:'create'}});if(error)throw error;if(data?.error)throw new Error(data.error);const d=data.delivery;setOrders(current=>[{dbId:d.id,id:d.tracking_code,from:d.pickup_address,to:d.dropoff_address,status:d.status.replace(/_/g,' '),fare:Number(d.fare_amount),date:new Date(d.requested_at).toLocaleDateString(),packageType:d.package_type,packageDescription:d.package_description,recipientName:d.recipient_name,recipientPhone:d.recipient_phone},...current]);setDeliveryQuote(null);setBookingStep('route');go('/customer/track');notify('Delivery confirmed. Tracking code: '+d.tracking_code)}catch(error){notify(error.message||'Could not create your delivery request.')}finally{setAuthBusy(false)}};
  const createDriver=async()=>{if(!driverName.trim()||!driverEmail.trim()||driverPassword.length<12){notify('Enter the driver name, email and a password of at least 12 characters.');return}setAuthBusy(true);try{const{data,error}=await supabase.functions.invoke('create-driver',{body:{full_name:driverName.trim(),email:driverEmail.trim(),phone:driverPhone.trim(),password:driverPassword}});if(error)throw error;if(data?.error)throw new Error(data.error);setManagedUsers(current=>[{id:data.driver.id,full_name:data.driver.full_name,phone:driverPhone,role:'driver',created_at:new Date().toISOString()},...current]);setDriverName('');setDriverEmail('');setDriverPhone('');setDriverPassword('');notify('Driver account created. Share the temporary password securely.')}catch(error){notify(error.message||'Could not create driver account.')}finally{setAuthBusy(false)}};
  const updateDeliveryStatus=async(o,next)=>{setAuthBusy(true);try{const{data,error}=await supabase.functions.invoke('driver-update',{body:{delivery_id:o.dbId,status:next}});if(error)throw error;if(data?.error)throw new Error(data.error);setOrders(current=>current.map(x=>x.dbId===o.dbId?{...x,status:data.delivery.status.replace(/_/g,' ')}:x));notify('Delivery updated: '+next.replace(/_/g,' '))}catch(error){notify(error.message||'Could not update delivery.')}finally{setAuthBusy(false)}};
