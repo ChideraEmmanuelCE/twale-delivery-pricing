@@ -182,6 +182,12 @@ with check (driver_id = (select auth.uid()) and (auth.jwt() -> 'app_metadata' ->
 grant select, insert, update on public.profiles to authenticated;
 grant select, insert, update, delete on public.saved_addresses to authenticated;
 grant select, update on public.pricing_settings to authenticated;
-grant select, insert, update on public.deliveries to authenticated;
+-- Delivery creation and privileged status changes are performed by trusted Edge
+-- Functions after validating the route and calculating the fare server-side.
+-- Clients cannot submit their own distance/fare or reassign drivers.
+revoke insert, update on public.deliveries from authenticated;
+grant select on public.deliveries to authenticated;
+grant update (status, picked_up_at, delivered_at, updated_at) on public.deliveries to authenticated;
+-- Wallet balance changes and transaction inserts are server-only.
 grant select on public.wallet_accounts, public.wallet_transactions to authenticated;
 grant select, insert, update on public.driver_locations to authenticated;
