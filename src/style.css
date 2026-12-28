@@ -34,3 +34,13 @@ button:active{transform:translateY(1px)}
 @media(max-width:850px){.hero{padding:58px 6% 0;min-height:auto;gap:35px}.hero h1{letter-spacing:-4px}.heroart{height:350px}.mapgrid{height:320px}.hero-bottom{flex-wrap:wrap;gap:15px}.hero-bottom span{width:100%}.section{padding:75px 6%;}.pagehero{padding:75px 6% 45px}.servicegrid,.steps,.pricinglayout,.aboutband{padding-left:6%;padding-right:6%;margin-bottom:60px}.pricinglayout,.aboutband{grid-template-columns:1fr;gap:25px}.cta{margin:35px 6% 65px;padding:35px}}
 @media(max-width:560px){.hero{display:block;padding-top:58px}.hero h1{font-size:64px}.herocopy>p{font-size:13px}.herofoot{gap:14px;flex-wrap:wrap;margin-top:35px}.heroart{height:330px;margin:35px 0 12px}.mapgrid{height:300px}.hero-bottom{padding:20px 0}.section{display:block;padding:65px 7%}.section>p{margin-top:22px}.featuregrid{grid-template-columns:1fr}.pagehero{padding:65px 7% 35px}.pagehero h1{font-size:48px;letter-spacing:-2.8px}.servicegrid{grid-template-columns:1fr;padding:0 7%}.steps{padding:0 7%}.steps article{gap:16px}.steps article>b{font-size:24px}.pricinglayout,.aboutband{padding-left:7%;padding-right:7%}.pricecard{padding:24px}.cta{margin:25px 5% 50px;padding:28px 23px}.cta h2{font-size:38px}.tw-footer{gap:28px}.workspace-heading h1{font-size:32px}.formpanel{padding:22px 18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.delivery-record .record-main{min-width:0;flex:1}
+.delivery-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.delivery-actions .primary{padding:9px 13px;font-size:11px}
+.delivery-actions select{max-width:100%;min-width:190px;padding:10px 12px;border-radius:7px;background:#181b16;color:#f4f5ef;border:1px solid #424a38;font:inherit;font-size:11px}
+.live-location{display:flex;flex-direction:column;gap:5px;margin-top:13px;padding:12px 14px;border:1px solid #3b4930;background:#1d2419;border-radius:8px}
+.live-location b{font-size:11px;color:#dff7a0}
+.live-location span{font-size:10px;color:#a8ad9f}
+.live-location a{display:inline-flex;align-items:center;gap:5px;color:#b8ef22;font-size:11px;text-decoration:none}
+@media(max-width:560px){.delivery-record{gap:10px;padding:14px}.delivery-record>strong{white-space:nowrap}.delivery-actions select{width:100%}}
