@@ -357,3 +357,10 @@ footer>div>a:hover{color:var(--twale-yellow)}
 .twale-driver-pin .drop{background:#30392a}
 .twale-driver-pin .driver{background:#438fe2}
 @media(max-width:560px){.twale-driver-map-canvas{height:250px}.twale-driver-map-head{align-items:flex-start}.twale-driver-map-footer{align-items:flex-start;flex-direction:column}}
+
+
+/* Landing header spacing: keep the menu at the far right */
+.public-header{justify-content:space-between;gap:0}
+.public-header>.brand{flex:0 0 auto}
+.public-header>.public-menu-toggle{margin-left:auto;flex:0 0 auto}
+@media(max-width:560px){.public-header{justify-content:space-between;gap:0}.public-header>.public-menu-toggle{margin-left:auto}}
