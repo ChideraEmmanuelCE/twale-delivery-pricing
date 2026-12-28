@@ -30,7 +30,7 @@ function LocationField({label,value,onChange,onPick,kind,placeholder}) {
   const timer=setTimeout(async()=>{
    setBusy(true);setFailed(false);
    try{
-    const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=ng&q='+encodeURIComponent(value),{signal:controller.signal,headers:{'Accept-Language':'en'});
+    const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=ng&q='+encodeURIComponent(value),{signal:controller.signal,headers:{'Accept-Language':'en'}});
     if(!r.ok)throw new Error('Address search unavailable');
     const data=await r.json();
     setItems(data.map(x=>({label:x.display_name,lat:Number(x.lat),lon:Number(x.lon)})));
