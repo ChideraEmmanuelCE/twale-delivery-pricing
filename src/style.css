@@ -44,3 +44,74 @@ button:active{transform:translateY(1px)}
 .live-location span{font-size:10px;color:#a8ad9f}
 .live-location a{display:inline-flex;align-items:center;gap:5px;color:#b8ef22;font-size:11px;text-decoration:none}
 @media(max-width:560px){.delivery-record{gap:10px;padding:14px}.delivery-record>strong{white-space:nowrap}.delivery-actions select{width:100%}}
+
+
+/* Twale account and workspace polish */
+.workspace-content{max-width:1320px;padding-top:52px}
+.workspace-top{position:sticky;top:0;z-index:12;backdrop-filter:blur(16px);background:rgba(26,29,24,.94)}
+.workspace-heading{margin-bottom:30px}
+.workspace-heading h1{font-size:clamp(32px,4vw,46px);line-height:1.08}
+.workspace-heading p{max-width:620px;font-size:13px}
+.stats-grid{gap:14px}
+.stats-grid>div{position:relative;overflow:hidden;min-height:128px;padding:23px;border-radius:13px;background:linear-gradient(145deg,#292f23,#20251e);border:1px solid #414a36}
+.stats-grid>div:after{content:"";position:absolute;width:110px;height:110px;right:-48px;top:-55px;border:1px solid #b8ef221c;border-radius:50%;box-shadow:0 0 0 16px #b8ef2208,0 0 0 32px #b8ef2205}
+.stats-grid small{font-size:10px;letter-spacing:.5px;text-transform:uppercase;color:#aeb7a1}
+.stats-grid b{font-size:26px;font-weight:750;letter-spacing:-1px}
+.workspace-panels{gap:16px}
+.info-card{border-radius:13px;background:linear-gradient(145deg,#282d24,#20241e);border-color:#3d4634;padding:27px}
+.formpanel{border-radius:14px}
+.formpanel label{font-size:11px;font-weight:650;letter-spacing:.25px;color:#dfe4d6}
+.formpanel input:focus,.auth-card input:focus{outline:3px solid #b8ef2220;border-color:#b8ef22}
+.records{gap:12px}
+.record{min-width:0;border-radius:12px;background:linear-gradient(145deg,#282d24,#20241e);border-color:#3c4534;padding:19px}
+.record>div{min-width:0}
+.record p{overflow-wrap:anywhere}
+.user-record-main b{font-size:13px;color:#f5f7ef}
+.user-record-main p{font-size:12px;color:#d5e3b8;overflow-wrap:anywhere}
+.user-record-main small{font-size:10px;line-height:1.6;overflow-wrap:anywhere}
+.role-pill{display:inline-flex;align-items:center;justify-content:center;padding:6px 10px;border:1px solid #607344;background:#2c3821;border-radius:30px;color:#d5f58d;font-size:9px;font-weight:750;letter-spacing:.6px;text-transform:uppercase;white-space:nowrap}
+.profile-layout{display:grid;grid-template-columns:minmax(250px,.8fr) minmax(0,1.4fr);gap:18px;align-items:start}
+.profile-summary{padding:32px;border:1px solid #414a36;border-radius:15px;background:radial-gradient(ellipse at 85% 0,#b8ef2217,transparent 42%),linear-gradient(145deg,#292f23,#20241e)}
+.profile-avatar{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(145deg,#d5f58b,#a7d944);color:#1b2412;font-size:29px;font-weight:850;box-shadow:0 12px 30px #b8ef2220}
+.profile-summary h2{font:800 24px Manrope,Inter,sans-serif;letter-spacing:-.8px;margin:22px 0 5px;overflow-wrap:anywhere}
+.profile-summary>p{font-size:12px;color:#aeb7a1;overflow-wrap:anywhere}
+.profile-summary .role-pill{margin-top:12px}
+.profile-meta{display:grid;gap:15px;margin-top:32px;padding-top:22px;border-top:1px solid #414a36}
+.profile-meta small,.profile-meta b{display:block}
+.profile-meta small{font-size:9px;letter-spacing:1px;color:#929c86;margin-bottom:6px}
+.profile-meta b{font-size:12px;color:#e7ecdF}
+.profile-editor{max-width:none!important}
+.profile-editor h2{margin:12px 0 6px}
+.profile-editor>p{font-size:12px;color:#a8ad9f;line-height:1.6}
+.profile-editor input[readonly]{opacity:.72;cursor:not-allowed}
+.field-note{display:block;margin-top:7px;color:#929c86;font-size:10px;line-height:1.5}
+.profile-editor .primary{margin-top:25px}
+.profile-chip{max-width:min(260px,38vw);overflow:hidden}
+.profile-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.side-nav .brand{margin-bottom:4px}
+.side-links{gap:7px}
+.side-links button{min-height:44px}
+.side-links button.active{background:linear-gradient(90deg,#354326,#2a3122)}
+.auth-card{box-shadow:0 24px 80px #0005}
+.auth-card input{font-size:14px}
+.auth-card .primary{min-height:48px}
+@media(max-width:850px){
+ .workspace-content{padding:34px 20px 60px}
+ .profile-layout{grid-template-columns:1fr}
+ .profile-summary{padding:25px}
+ .workspace-top>div{min-width:0}
+ .workspace-top>div b{max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media(max-width:560px){
+ .workspace-content{padding:28px 15px 48px}
+ .workspace-heading h1{font-size:32px;letter-spacing:-1.3px}
+ .stats-grid{gap:9px}
+ .stats-grid>div{min-height:112px;padding:16px}
+ .stats-grid b{font-size:21px}
+ .record{padding:14px;gap:10px}
+ .record>strong{font-size:10px}
+ .user-record-main p{font-size:11px}
+ .user-record-main small{font-size:9px}
+ .profile-summary h2{font-size:22px}
+ .profile-editor{padding:22px 18px}
+}
