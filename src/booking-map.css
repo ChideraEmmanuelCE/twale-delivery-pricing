@@ -148,3 +148,24 @@
  .fare-app .twale-map-legend{gap:10px;padding:10px 12px}
  .fare-app .twale-map-legend .twale-map-provider{width:100%;margin:0;font-size:8px}
 }
+
+
+/* Cartographic finish: clean street map, legible pins and route */
+.fare-app .twale-map-panel{background:#fff;border-color:#dce5d8;box-shadow:0 16px 42px #183b2715}
+.fare-app .twale-map-topline{background:#173b27;border-bottom:1px solid #31563a}
+.fare-app .twale-map-canvas{background:#e8ede5}
+.fare-app .twale-map-canvas .leaflet-container{background:#e8ede5}
+.fare-app .twale-map-canvas .leaflet-tile{filter:saturate(.88) contrast(1.02)}
+.fare-app .twale-map-pin-wrap{background:transparent;border:0}
+.fare-app .twale-map-pin{position:relative;display:grid;place-items:center;width:36px;height:36px;border:3px solid #fff;border-radius:50% 50% 50% 8px;transform:rotate(-45deg);box-shadow:0 3px 12px #102b1c55}
+.fare-app .twale-map-pin b{display:block;transform:rotate(45deg);font:800 13px/1 Manrope,Inter,sans-serif}
+.fare-app .twale-map-pin.pickup{background:#e8c94e;color:#173b27}
+.fare-app .twale-map-pin.drop{background:#237b49;color:#fff}
+.fare-app .twale-map-tooltip{padding:5px 8px!important;border:1px solid #dce5d8!important;border-radius:6px!important;background:#fffdf7!important;color:#193b27!important;box-shadow:0 3px 12px #193b2722!important;font-size:9px!important;font-weight:800!important;letter-spacing:.45px!important}
+.fare-app .twale-map-tooltip:before{border-top-color:#fffdf7!important}
+.fare-app .twale-map-canvas .leaflet-control-zoom{margin:14px!important;border-radius:10px!important}
+.fare-app .twale-map-canvas .leaflet-control-zoom a{width:36px;height:36px;line-height:36px;font-size:19px}
+.fare-app .twale-map-canvas .leaflet-control-attribution{padding:2px 5px;border-radius:5px 0 0 0;color:#586b5c}
+.fare-app .twale-map-legend{background:#173b27}
+.fare-app .twale-map-legend .twale-map-provider{font-size:9px}
+@media(max-width:560px){.fare-app .twale-map-canvas .leaflet-control-zoom{margin:10px!important}.fare-app .twale-map-pin{width:32px;height:32px}.fare-app .twale-map-pin b{font-size:12px}}
