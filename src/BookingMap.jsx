@@ -1,13 +1,13 @@
 import React,{useEffect,useMemo,useState}from'react';
-import{MapContainer,TileLayer,Marker,Polyline,useMap,ZoomControl}from'react-leaflet';
+import{MapContainer,TileLayer,Marker,Polyline,Tooltip,useMap,ZoomControl}from'react-leaflet';
 import L from'leaflet';
 import{MapPin,LocateFixed,Search,Route,LoaderCircle,Navigation,MapPinned,X,Maximize2}from'lucide-react';
 import'leaflet/dist/leaflet.css';
 import'./booking-map.css';
 
 const lagos=[6.5244,3.3792];
-const pin=(color)=>L.divIcon({className:'twale-map-pin-wrap',html:'<span class="twale-map-pin '+color+'"></span>',iconSize:[28,34],iconAnchor:[14,30]});
-const pickupIcon=pin('pickup'),dropIcon=pin('drop');
+const pin=(color,letter)=>L.divIcon({className:'twale-map-pin-wrap',html:'<span class="twale-map-pin '+color+'"><b>'+letter+'</b></span>',iconSize:[38,46],iconAnchor:[19,42]});
+const pickupIcon=pin('pickup','A'),dropIcon=pin('drop','B');
 function MapViewport({pickup,dropoff,route}) {
  const map=useMap();
  useEffect(()=>{
@@ -51,7 +51,7 @@ function LocationField({label,value,onChange,onPick,kind,placeholder}) {
   {open&&!busy&&value.trim().length>=3&&items.length===0&&<div className="twale-suggestion-empty">{failed?'Address search is temporarily unavailable. Try again in a moment.':'No matches found. Try a street name, landmark or area.'}</div>}
  </div>;
 }
-function RouteLayer({coords}){return coords?.length>1?<Polyline positions={coords} pathOptions={{color:'#e8c94e',weight:6,opacity:.95,lineCap:'round',lineJoin:'round'}}/>:null}
+function RouteLayer({coords}){return coords?.length>1?<><Polyline positions={coords} pathOptions={{color:'#173b27',weight:10,opacity:.78,lineCap:'round',lineJoin:'round'}}/><Polyline positions={coords} pathOptions={{color:'#e7bd39',weight:6,opacity:1,lineCap:'round',lineJoin:'round'}}/></>:null}
 export default function BookingMap({from,to,setFrom,setTo,onPointsChange,onRouteChange,onSubmit,busy,submitLabel='Continue to delivery details',submitDisabled=false,footnote='Final fare is calculated securely by Twale when you submit your request.'}) {
  const [pickup,setPickup]=useState(null),[dropoff,setDropoff]=useState(null),[locating,setLocating]=useState(false),[route,setRoute]=useState(null),[routeBusy,setRouteBusy]=useState(false),[routeError,setRouteError]=useState('');
  const center=pickup?[pickup.lat,pickup.lon]:dropoff?[dropoff.lat,dropoff.lon]:lagos;
@@ -94,11 +94,11 @@ export default function BookingMap({from,to,setFrom,setTo,onPointsChange,onRoute
    <div className="twale-map-topline"><div><span>ROUTE MAP</span><b>{route?'Your driving route':pickup||dropoff?'Location selected':'Map of your area'}</b></div><span className={'twale-map-status '+(route?'is-route':'')}><i/>{route?'ROUTE READY':routeBusy?'LOADING ROUTE':'LIVE MAP'}</span></div>
    <div className="twale-map-canvas">
     <MapContainer center={center} zoom={11} scrollWheelZoom={true} zoomControl={false} preferCanvas>
-     <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
+     <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png" />
      <ZoomControl position="topright"/>
      <MapViewport pickup={pickup} dropoff={dropoff} route={route}/>
-     {pickup&&<Marker position={[pickup.lat,pickup.lon]} icon={pickupIcon}/>}
-     {dropoff&&<Marker position={[dropoff.lat,dropoff.lon]} icon={dropIcon}/>}
+     {pickup&&<Marker position={[pickup.lat,pickup.lon]} icon={pickupIcon}><Tooltip direction="top" offset={[0,-34]} permanent className="twale-map-tooltip">PICKUP · A</Tooltip></Marker>}
+     {dropoff&&<Marker position={[dropoff.lat,dropoff.lon]} icon={dropIcon}><Tooltip direction="top" offset={[0,-34]} permanent className="twale-map-tooltip">DROP-OFF · B</Tooltip></Marker>}
      <RouteLayer coords={route?.coords}/>
     </MapContainer>
     {!pickup&&!dropoff&&<div className="twale-map-empty"><MapPinned size={26}/><b>Your route will appear here</b><span>Start by searching for your pickup address.</span></div>}
