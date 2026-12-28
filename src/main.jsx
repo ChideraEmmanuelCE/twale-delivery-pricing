@@ -35,7 +35,7 @@ function App(){
   if(!from.trim()||!to.trim()){notify('Enter both pickup and drop-off addresses.');return}
   if(!packageDescription.trim()||packageDescription.trim().length<5){notify('Add a clear package description (at least 5 characters).');return}
   if(!recipientName.trim()||recipientName.trim().length<2){notify('Enter the recipient’s full name.');return}
-  if(!/^\\+?[0-9][0-9\\s()-]{7,28}$/.test(recipientPhone.trim())){notify('Enter a valid recipient phone number, including the country code.');return}
+  if(!/^\+?[0-9][0-9\s()-]{7,28}$/.test(recipientPhone.trim())){notify('Enter a valid recipient phone number, including the country code.');return}
   setAuthBusy(true);
   try{
    const{data:{session},error:sessionError}=await supabase.auth.getSession();
