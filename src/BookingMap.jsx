@@ -1,26 +1,110 @@
 import React,{useEffect,useMemo,useState}from'react';
-import{MapContainer,TileLayer,Marker,Polyline,useMap}from'react-leaflet';
+import{MapContainer,TileLayer,Marker,Polyline,useMap,ZoomControl}from'react-leaflet';
 import L from'leaflet';
-import{MapPin,LocateFixed,Search,ArrowDown,Route,LoaderCircle,Navigation,MapPinned}from'lucide-react';
+import{MapPin,LocateFixed,Search,Route,LoaderCircle,Navigation,MapPinned,X,Maximize2}from'lucide-react';
 import'leaflet/dist/leaflet.css';
 import'./booking-map.css';
 
 const lagos=[6.5244,3.3792];
-const pin=(color)=>L.divIcon({className:'twale-map-pin-wrap',html:'<span class="twale-map-pin '+color+'"></span>',iconSize:[24,24],iconAnchor:[12,22]});
+const pin=(color)=>L.divIcon({className:'twale-map-pin-wrap',html:'<span class="twale-map-pin '+color+'"></span>',iconSize:[28,34],iconAnchor:[14,30]});
 const pickupIcon=pin('pickup'),dropIcon=pin('drop');
-function Recenter({center}){const map=useMap();useEffect(()=>{if(center)map.flyTo(center,14,{duration:.8})},[center,map]);return null}
-function LocationField({label,value,onChange,point,onPick,kind,placeholder}) {
- const [items,setItems]=useState([]),[busy,setBusy]=useState(false),[open,setOpen]=useState(false);
- useEffect(()=>{if(!value.trim()||value.trim().length<3){setItems([]);return}const timer=setTimeout(async()=>{setBusy(true);try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=ng&q='+encodeURIComponent(value));const data=await r.json();setItems(data.map(x=>({label:x.display_name,lat:Number(x.lat),lon:Number(x.lon)})));setOpen(true)}catch{setItems([])}finally{setBusy(false)}},550);return()=>clearTimeout(timer)},[value]);
- return <div className="twale-location-field"><label>{label}</label><div className="twale-location-input"><span className={'twale-location-symbol '+kind}>{kind==='pickup'?'A':'B'}</span><input value={value} onFocus={()=>setOpen(true)} onChange={e=>{onChange(e.target.value);onPick(null)}} placeholder={placeholder}/>{busy?<LoaderCircle className="twale-spin" size={17}/>:<Search size={17}/>}</div>{open&&items.length>0&&<div className="twale-suggestions">{items.map((x,i)=><button type="button" key={x.lat+'-'+x.lon} onClick={()=>{onChange(x.label);onPick({label:x.label,lat:x.lat,lon:x.lon});setOpen(false)}}><MapPin size={15}/><span>{x.label}</span></button>)}</div>}{open&&!busy&&value.length>=3&&items.length===0&&<div className="twale-suggestion-empty">No address matches yet. Try a street, landmark or area.</div>}</div>
+function MapViewport({pickup,dropoff,route}) {
+ const map=useMap();
+ useEffect(()=>{
+  if(pickup&&dropoff){
+   const bounds=L.latLngBounds([ [pickup.lat,pickup.lon],[dropoff.lat,dropoff.lon] ]);
+   if(route?.coords?.length)route.coords.forEach(point=>bounds.extend(point));
+   map.fitBounds(bounds,{padding:[48,48],maxZoom:14,duration:.7});
+  }else if(pickup||dropoff){
+   const point=pickup||dropoff;
+   map.flyTo([point.lat,point.lon],14,{duration:.7});
+  }
+ },[pickup,dropoff,route,map]);
+ return null;
 }
-function RouteLayer({coords}){return coords?.length>1?<Polyline positions={coords} pathOptions={{color:'#79bd58',weight:5,opacity:.9}}/>:null}
+function LocationField({label,value,onChange,onPick,kind,placeholder}) {
+ const [items,setItems]=useState([]),[busy,setBusy]=useState(false),[open,setOpen]=useState(false),[failed,setFailed]=useState(false);
+ useEffect(()=>{
+  if(!value.trim()||value.trim().length<3){setItems([]);setFailed(false);return}
+  const controller=new AbortController();
+  const timer=setTimeout(async()=>{
+   setBusy(true);setFailed(false);
+   try{
+    const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=ng&q='+encodeURIComponent(value),{signal:controller.signal,headers:{'Accept-Language':'en'});
+    if(!r.ok)throw new Error('Address search unavailable');
+    const data=await r.json();
+    setItems(data.map(x=>({label:x.display_name,lat:Number(x.lat),lon:Number(x.lon)})));
+    setOpen(true);
+   }catch(error){if(error.name!=='AbortError'){setItems([]);setFailed(true)}}
+   finally{if(!controller.signal.aborted)setBusy(false)}
+  },450);
+  return()=>{clearTimeout(timer);controller.abort()};
+ },[value]);
+ return <div className="twale-location-field">
+  <label>{label}</label>
+  <div className="twale-location-input">
+   <span className={'twale-location-symbol '+kind}>{kind==='pickup'?'A':'B'}</span>
+   <input aria-label={label} autoComplete="off" value={value} onFocus={()=>setOpen(true)} onChange={e=>{onChange(e.target.value);onPick(null);setOpen(true)}} placeholder={placeholder}/>
+   {busy?<LoaderCircle className="twale-spin" size={17}/>:value?<button type="button" className="twale-clear-location" aria-label={'Clear '+label} onClick={()=>{onChange('');onPick(null);setItems([]);setOpen(false)}}><X size={16}/></button>:<Search size={17}/>}
+  </div>
+  {open&&items.length>0&&<div className="twale-suggestions"><div className="twale-suggestion-hint">SELECT AN ADDRESS</div>{items.map(x=><button type="button" key={x.lat+'-'+x.lon} onClick={()=>{onChange(x.label);onPick({label:x.label,lat:x.lat,lon:x.lon});setOpen(false)}}><MapPin size={15}/><span>{x.label}</span></button>)}</div>}
+  {open&&!busy&&value.trim().length>=3&&items.length===0&&<div className="twale-suggestion-empty">{failed?'Address search is temporarily unavailable. Try again in a moment.':'No matches found. Try a street name, landmark or area.'}</div>}
+ </div>;
+}
+function RouteLayer({coords}){return coords?.length>1?<Polyline positions={coords} pathOptions={{color:'#e8c94e',weight:6,opacity:.95,lineCap:'round',lineJoin:'round'}}/>:null}
 export default function BookingMap({from,to,setFrom,setTo,onPointsChange,onRouteChange,onSubmit,busy,submitLabel='Continue to delivery details',submitDisabled=false,footnote='Final fare is calculated securely by Twale when you submit your request.'}) {
- const [pickup,setPickup]=useState(null),[dropoff,setDropoff]=useState(null),[current,setCurrent]=useState(false),[locating,setLocating]=useState(false),[route,setRoute]=useState(null),[routeBusy,setRouteBusy]=useState(false),[routeError,setRouteError]=useState('');
+ const [pickup,setPickup]=useState(null),[dropoff,setDropoff]=useState(null),[locating,setLocating]=useState(false),[route,setRoute]=useState(null),[routeBusy,setRouteBusy]=useState(false),[routeError,setRouteError]=useState('');
  const center=pickup?[pickup.lat,pickup.lon]:dropoff?[dropoff.lat,dropoff.lon]:lagos;
  useEffect(()=>{onPointsChange?.({pickup:pickup?{latitude:pickup.lat,longitude:pickup.lon}:null,dropoff:dropoff?{latitude:dropoff.lat,longitude:dropoff.lon}:null})},[pickup,dropoff,onPointsChange]);
  const points=useMemo(()=>[pickup&&[pickup.lat,pickup.lon],dropoff&&[dropoff.lat,dropoff.lon]].filter(Boolean),[pickup,dropoff]);
- useEffect(()=>{if(!pickup||!dropoff){setRoute(null);onRouteChange?.(null);setRouteError('');return}let live=true;onRouteChange?.(null);setRouteBusy(true);setRouteError('');fetch('https://router.project-osrm.org/route/v1/driving/'+pickup.lon+','+pickup.lat+';'+dropoff.lon+','+dropoff.lat+'?overview=full&geometries=geojson').then(r=>r.json()).then(data=>{if(!live)return;const r=data.routes?.[0];if(!r)throw new Error('No driving route found');const nextRoute={distance:r.distance/1000,duration:r.duration/60,coords:r.geometry.coordinates.map(([lon,lat])=>[lat,lon])};setRoute(nextRoute);onRouteChange?.(nextRoute)}).catch(()=>{if(live){onRouteChange?.(null);setRouteError('Route preview is unavailable right now. Try selecting both locations again.')}}).finally(()=>{if(live)setRouteBusy(false)});return()=>{live=false}},[pickup,dropoff]);
- const useMyLocation=()=>{if(!navigator.geolocation){setRouteError('Location is not supported by this browser.');return}setLocating(true);navigator.geolocation.getCurrentPosition(async p=>{const lat=p.coords.latitude,lon=p.coords.longitude;try{const r=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+lat+'&lon='+lon);const d=await r.json();const label=d.display_name||'Current location';setFrom(label);setPickup({label,lat,lon});setCurrent(true);setRouteError('')}catch{setRouteError('Your location was found, but its address could not be loaded.')}finally{setLocating(false)}},e=>{setRouteError(e.code===1?'Allow location access in your browser to use your current position.':'Could not detect your location. Check GPS and try again.');setLocating(false)},{enableHighAccuracy:true,timeout:15000,maximumAge:30000})};
- return <div className="twale-booking-layout"><section className="twale-booking-panel"><div className="twale-booking-panel-head"><div><span className="twale-booking-kicker">YOUR JOURNEY</span><h2>Set your route</h2><p>Search an address or use your current location.</p></div><span className="twale-route-badge"><Route size={15}/> ROUTE</span></div><LocationField label="Pickup location" value={from} onChange={setFrom} point={pickup} onPick={setPickup} kind="pickup" placeholder="Search pickup address"/><button type="button" className="twale-current-location" onClick={useMyLocation} disabled={locating}><LocateFixed size={17}/>{locating?'Finding your location…':'Use my current location'}</button><div className="twale-route-connector"><span/><i/><span/></div><LocationField label="Drop-off location" value={to} onChange={setTo} point={dropoff} onPick={setDropoff} kind="drop" placeholder="Where should we deliver?"/><div className="twale-route-details"><div className="twale-route-detail-icon"><Navigation size={19}/></div><div><b>{routeBusy?'Calculating route…':route?route.distance.toFixed(1)+' km · '+Math.round(route.duration)+' min': 'Live route preview'}</b><small>{route?'Driving estimate based on selected map locations.':'Choose both addresses to see distance and estimated travel time.'}</small></div>{routeBusy&&<LoaderCircle className="twale-spin" size={17}/>}</div>{routeError&&<p className="twale-route-error">{routeError}</p>}<button className="primary full twale-book-submit" disabled={busy||submitDisabled||!from.trim()||!to.trim()} onClick={onSubmit}>{busy?'Please wait…':submitLabel} <span>→</span></button><small className="twale-booking-footnote">{footnote}</small></section><section className="twale-map-panel"><div className="twale-map-topline"><div><span>LIVE MAP</span><b>Pickup and drop-off</b></div><span className="twale-map-status"><i/> MAP READY</span></div><div className="twale-map-canvas"><MapContainer center={center} zoom={11} scrollWheelZoom={false} zoomControl={true}><TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"/><Recenter center={points.length?center:null}/>{pickup&&<Marker position={[pickup.lat,pickup.lon]} icon={pickupIcon}/ >}{dropoff&&<Marker position={[dropoff.lat,dropoff.lon]} icon={dropIcon}/>}<RouteLayer coords={route?.coords}/></MapContainer>{!pickup&&!dropoff&&<div className="twale-map-empty"><MapPinned size={26}/><b>Your route will appear here</b><span>Search for an address to place your first pin.</span></div>}</div><div className="twale-map-legend"><span><i className="pickup"/> Pickup</span><span><i className="drop"/> Drop-off</span><span className="twale-map-provider">OpenStreetMap</span></div></section></div>
+ useEffect(()=>{
+  if(!pickup||!dropoff){setRoute(null);onRouteChange?.(null);setRouteError('');return}
+  let live=true;const controller=new AbortController();
+  onRouteChange?.(null);setRouteBusy(true);setRouteError('');
+  fetch('https://router.project-osrm.org/route/v1/driving/'+pickup.lon+','+pickup.lat+';'+dropoff.lon+','+dropoff.lat+'?overview=full&geometries=geojson',{signal:controller.signal})
+   .then(r=>{if(!r.ok)throw new Error('Route service unavailable');return r.json()})
+   .then(data=>{if(!live)return;const r=data.routes?.[0];if(!r)throw new Error('No driving route found');const nextRoute={distance:r.distance/1000,duration:r.duration/60,coords:r.geometry.coordinates.map(([lon,lat])=>[lat,lon])};setRoute(nextRoute);onRouteChange?.(nextRoute)})
+   .catch(error=>{if(live&&error.name!=='AbortError'){onRouteChange?.(null);setRouteError('We could not load a driving route. Please try selecting the addresses again.')}})
+   .finally(()=>{if(live)setRouteBusy(false)});
+  return()=>{live=false;controller.abort()};
+ },[pickup,dropoff]);
+ const useMyLocation=()=>{
+  if(!navigator.geolocation){setRouteError('Your browser does not support location access.');return}
+  setLocating(true);setRouteError('');
+  navigator.geolocation.getCurrentPosition(async p=>{
+   const lat=p.coords.latitude,lon=p.coords.longitude;
+   try{const r=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+lat+'&lon='+lon);if(!r.ok)throw new Error();const d=await r.json();const label=d.display_name||'Current location';setFrom(label);setPickup({label,lat,lon})}
+   catch{const label='Current location';setFrom(label);setPickup({label,lat,lon})}
+   finally{setLocating(false)}
+  },e=>{setRouteError(e.code===1?'Allow location access in your browser to use your current position.':'Could not detect your location. Check your GPS and try again.');setLocating(false)},{enableHighAccuracy:true,timeout:15000,maximumAge:30000});
+ };
+ return <div className="twale-booking-layout">
+  <section className="twale-booking-panel">
+   <div className="twale-booking-panel-head"><div><span className="twale-booking-kicker">YOUR JOURNEY</span><h2>Where from and where to?</h2><p>Enter both addresses. We’ll draw the driving route on the map.</p></div><span className="twale-route-badge"><Route size={15}/> ROUTE</span></div>
+   <LocationField label="Pickup location" value={from} onChange={setFrom} onPick={setPickup} kind="pickup" placeholder="Enter pickup street or area"/>
+   <button type="button" className="twale-current-location" onClick={useMyLocation} disabled={locating}><LocateFixed size={17}/>{locating?'Finding your location…':'Use my current location'}</button>
+   <div className="twale-route-connector"><span/><i/><span/></div>
+   <LocationField label="Drop-off location" value={to} onChange={setTo} onPick={setDropoff} kind="drop" placeholder="Enter destination street or area"/>
+   <div className="twale-route-details"><div className="twale-route-detail-icon"><Navigation size={19}/></div><div><b>{routeBusy?'Finding the best driving route…':route?route.distance.toFixed(1)+' km · about '+Math.max(1,Math.round(route.duration))+' min': 'Your route details will show here'}</b><small>{route?'Driving distance and travel time between your selected locations.':'Choose a pickup and destination from the address suggestions.'}</small></div>{routeBusy&&<LoaderCircle className="twale-spin" size={17}/>}</div>
+   {routeError&&<p className="twale-route-error" role="status">{routeError}</p>}
+   <button className="primary full twale-book-submit" disabled={busy||submitDisabled||!from.trim()||!to.trim()} onClick={onSubmit}>{busy?'Please wait…':submitLabel}<span>→</span></button>
+   <small className="twale-booking-footnote">{footnote}</small>
+  </section>
+  <section className="twale-map-panel">
+   <div className="twale-map-topline"><div><span>ROUTE MAP</span><b>{route?'Your driving route':pickup||dropoff?'Location selected':'Map of your area'}</b></div><span className={'twale-map-status '+(route?'is-route':'')}><i/>{route?'ROUTE READY':routeBusy?'LOADING ROUTE':'LIVE MAP'}</span></div>
+   <div className="twale-map-canvas">
+    <MapContainer center={center} zoom={11} scrollWheelZoom={true} zoomControl={false} preferCanvas>
+     <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
+     <ZoomControl position="topright"/>
+     <MapViewport pickup={pickup} dropoff={dropoff} route={route}/>
+     {pickup&&<Marker position={[pickup.lat,pickup.lon]} icon={pickupIcon}/>}
+     {dropoff&&<Marker position={[dropoff.lat,dropoff.lon]} icon={dropIcon}/>}
+     <RouteLayer coords={route?.coords}/>
+    </MapContainer>
+    {!pickup&&!dropoff&&<div className="twale-map-empty"><MapPinned size={26}/><b>Your route will appear here</b><span>Start by searching for your pickup address.</span></div>}
+    {(pickup||dropoff)&&!route&&<div className="twale-map-guidance"><span className="pickup-dot"/>{pickup&&dropoff?'Preparing your route…':pickup?'Pickup selected · Add a drop-off':'Drop-off selected · Add a pickup'}</div>}
+   </div>
+   <div className="twale-map-legend"><span><i className="pickup"/>A&nbsp; Pickup</span><span><i className="drop"/>B&nbsp; Drop-off</span><span className="twale-map-provider">Scroll or pinch to zoom · Drag to move</span></div>
+  </section>
+ </div>;
 }
