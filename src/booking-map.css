@@ -35,3 +35,67 @@
 .twale-map-legend .twale-map-provider{color:#b4c6a0}
 .twale-map-pin.pickup{background:#f0cf58}
 .twale-map-pin.drop{background:#3b9653}
+
+
+/* Refined calculator layout */
+.fare-app{min-height:100vh;background:#f5f6ef!important;color:#1c3022!important}
+.fare-app .fare-header{position:sticky;top:0;height:72px;width:100%;max-width:none;margin:0;padding:0 clamp(18px,6vw,88px);background:#fbfcf7f2;border-bottom:1px solid #e2e7dc;box-shadow:0 4px 20px #1a2a1608;backdrop-filter:blur(16px)}
+.fare-app .fare-header .brand{color:#173a27;font-size:23px}
+.fare-app .fare-header .brandmark{background:#e8c94e;color:#183b27;border-radius:10px}
+.fare-app .fare-header .period{color:#719c4a}
+.fare-app .fare-header-signin{border-color:#dce3d5;background:#fff;color:#23432d;border-radius:8px;min-height:40px;transition:background .2s,border-color .2s}
+.fare-app .fare-header-signin:hover{background:#f0f5e8;border-color:#b9c9a9}
+.fare-app .fare-calculator-page{max-width:1320px;padding:clamp(30px,4.5vw,58px) clamp(18px,5vw,70px) 34px}
+.fare-app .fare-calculator-heading{align-items:flex-end;margin-bottom:25px}
+.fare-app .fare-calculator-heading>div:first-child>span{color:#7b9148;font-size:9px;letter-spacing:2px}
+.fare-app .fare-calculator-heading h1{max-width:720px;margin:12px 0 10px;color:#183b27;font-size:clamp(34px,4.4vw,54px);line-height:1.02;letter-spacing:-2.4px}
+.fare-app .fare-calculator-heading p{max-width:520px;color:#697667;font-size:13px;line-height:1.65}
+.fare-app .fare-calculator-trust{margin-bottom:4px;padding:10px 14px;border:1px solid #dce5d2;background:#edf3e6;color:#41623b;font-size:10px;letter-spacing:.1px}
+.fare-app .twale-booking-layout{grid-template-columns:minmax(330px,.82fr) minmax(0,1.18fr);gap:18px;margin-top:0;align-items:stretch}
+.fare-app .twale-booking-panel,.fare-app .twale-map-panel{border:1px solid #315a3b;border-radius:15px;background:linear-gradient(150deg,#1b432c 0%,#102c1e 100%);box-shadow:0 14px 38px #183b2714;overflow:hidden}
+.fare-app .twale-booking-panel{padding:clamp(20px,2.5vw,29px)}
+.fare-app .twale-booking-panel-head{margin-bottom:22px}
+.fare-app .twale-booking-panel-head h2{font-size:clamp(23px,2.3vw,29px);letter-spacing:-1px;color:#fbf8e9}
+.fare-app .twale-booking-panel-head p{font-size:11px;color:#c2d0bd}
+.fare-app .twale-booking-kicker,.fare-app .twale-map-topline>div>span{color:#e8c94e;letter-spacing:1.6px}
+.fare-app .twale-route-badge{border-color:#52744e;color:#f0df9d;background:#ffffff08}
+.fare-app .twale-location-field>label{color:#edf2e4;font-size:10px;letter-spacing:.15px}
+.fare-app .twale-location-input{height:51px;border-radius:8px;background:#0c2519;border-color:#45684a;transition:border-color .2s,box-shadow .2s}
+.fare-app .twale-location-input:focus-within{border-color:#e8c94e;box-shadow:0 0 0 3px #e8c94e20}
+.fare-app .twale-location-input input{font-size:12px!important;color:#fffdf3!important}
+.fare-app .twale-location-input input::placeholder{color:#91a493}
+.fare-app .twale-location-symbol.pickup{background:#e8c94e;color:#183b27}
+.fare-app .twale-location-symbol.drop{background:#78b66d;color:#102c1e}
+.fare-app .twale-current-location{color:#f0d66e;font-size:10px}
+.fare-app .twale-route-details{margin-top:20px;padding:13px;border-radius:9px;background:#0d281b;border-color:#365d3d}
+.fare-app .twale-route-detail-icon{width:36px;height:36px;background:#2c5937;color:#efd36a}
+.fare-app .twale-route-details b{font-size:11px;color:#fff9e9}
+.fare-app .twale-route-details small{font-size:9px;color:#b6c8b2}
+.fare-app .twale-book-submit{min-height:49px;margin-top:17px;border-radius:8px;background:#e8c94e;color:#193b27;font-size:12px;font-weight:800;box-shadow:0 6px 16px #e8c94e20;transition:transform .18s,background .18s}
+.fare-app .twale-book-submit:hover:not(:disabled){background:#f3d96d;transform:translateY(-1px)}
+.fare-app .twale-book-submit:disabled{opacity:.48;cursor:not-allowed}
+.fare-app .twale-booking-footnote{font-size:9px;color:#a9bea6}
+.fare-app .twale-map-panel{min-height:535px}
+.fare-app .twale-map-topline{padding:18px 21px;border-color:#31563a}
+.fare-app .twale-map-topline>div>b{font-size:12px;color:#fff9e9}
+.fare-app .twale-map-status{font-size:8px;color:#c6d6bd}
+.fare-app .twale-map-status i{background:#e8c94e;box-shadow:0 0 9px #e8c94e80}
+.fare-app .twale-map-canvas,.fare-app .twale-map-canvas .leaflet-container{min-height:460px}
+.fare-app .twale-map-empty{border-color:#e2e8d9;background:#fbfcf5f2;color:#24422e}
+.fare-app .twale-map-empty svg{color:#779b50}
+.fare-app .twale-map-legend{padding:13px 18px;background:#10291b;border-color:#31563a}
+.fare-app .twale-map-legend>span{font-size:9px;color:#e6eddc}
+.fare-app .twale-map-legend i{background:#e8c94e}
+.fare-app .twale-map-legend i.drop{background:#78b66d;border-color:#b7d7a9}
+.fare-app .fare-result-card{margin-top:18px;border-color:#dce5d4;background:linear-gradient(130deg,#fffef9,#edf3e7);box-shadow:0 12px 30px #203b2410;border-radius:14px}
+.fare-app .fare-result-copy h2{color:#173b27}
+.fare-app .fare-result-copy>span{color:#7b9148}
+.fare-app .fare-result-copy p,.fare-app .fare-result-card>small{color:#718071}
+.fare-app .fare-result-breakdown>div{border-color:#e0e7d9;background:#fff;border-radius:8px}
+.fare-app .fare-result-breakdown span{color:#778474}
+.fare-app .fare-result-breakdown b{color:#24452e}
+.fare-app .fare-book-button{border-radius:8px;background:#e8c94e;color:#193b27;font-weight:800}
+.fare-app .fare-calculator-foot{border-color:#dfe6d8;color:#7d897b}
+.fare-app .fare-calculator-foot span:first-child{color:#557446}
+@media(max-width:900px){.fare-app .fare-calculator-heading{align-items:flex-start}.fare-app .twale-booking-layout{grid-template-columns:1fr}.fare-app .twale-map-panel{min-height:420px}.fare-app .twale-map-canvas,.fare-app .twale-map-canvas .leaflet-container{min-height:350px}}
+@media(max-width:560px){.fare-app .fare-header{height:64px;padding:0 17px}.fare-app .fare-header .brand{font-size:21px}.fare-app .fare-header .brandmark{width:30px;height:30px}.fare-app .fare-header-signin{padding:8px 11px;font-size:10px}.fare-app .fare-calculator-page{padding:27px 14px 24px}.fare-app .fare-calculator-heading{gap:12px;margin-bottom:18px}.fare-app .fare-calculator-heading h1{font-size:34px;letter-spacing:-1.5px;margin:10px 0 8px}.fare-app .fare-calculator-heading p{font-size:11px;line-height:1.6}.fare-app .fare-calculator-trust{padding:8px 11px;font-size:9px}.fare-app .twale-booking-layout{gap:12px}.fare-app .twale-booking-panel{padding:19px 15px;border-radius:12px}.fare-app .twale-booking-panel-head{margin-bottom:17px}.fare-app .twale-booking-panel-head h2{font-size:23px}.fare-app .twale-location-input{height:49px}.fare-app .twale-map-panel{min-height:350px;border-radius:12px}.fare-app .twale-map-topline{padding:14px}.fare-app .twale-map-canvas,.fare-app .twale-map-canvas .leaflet-container{min-height:290px}.fare-app .twale-map-legend{padding:11px 13px;gap:12px}.fare-app .fare-result-card{padding:18px;gap:14px}.fare-app .fare-result-copy h2{font-size:39px}.fare-app .fare-result-breakdown{gap:8px}.fare-app .fare-result-breakdown>div{padding:10px}.fare-app .fare-result-breakdown b{font-size:12px}.fare-app .fare-calculator-foot{font-size:9px}}
