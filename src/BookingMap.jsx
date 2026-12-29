@@ -88,14 +88,21 @@ export default function BookingMap({from,to,setFrom,setTo,onPointsChange,onRoute
   return()=>{live=false;controller.abort()};
  },[pickup,dropoff]);
  const useMyLocation=()=>{
-  if(!navigator.geolocation){setRouteError('Your browser does not support location access.');return}
+  if(!window.isSecureContext){setRouteError('Location access requires a secure HTTPS connection. Open the official Twale link using https://.');return}
+  if(!navigator.geolocation){setRouteError('This browser or in-app webview does not provide location access. Open Twale in Safari or Chrome and allow location when asked.');return}
   setLocating(true);setRouteError('');
   navigator.geolocation.getCurrentPosition(async p=>{
    const lat=p.coords.latitude,lon=p.coords.longitude;
    try{const r=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+lat+'&lon='+lon);if(!r.ok)throw new Error();const d=await r.json();const label=d.display_name||'Current location';setFrom(label);setPickup({label,lat,lon})}
    catch{const label='Current location';setFrom(label);setPickup({label,lat,lon})}
    finally{setLocating(false)}
-  },e=>{setRouteError(e.code===1?'Allow location access in your browser to use your current position.':'Could not detect your location. Check your GPS and try again.');setLocating(false)},{enableHighAccuracy:true,timeout:15000,maximumAge:30000});
+  },e=>{
+   let message='Could not detect your location. Turn on device location services, check your GPS signal and try again.';
+   if(e.code===1)message='Location permission is blocked. Allow location for Twale in your browser or phone settings, then tap “Use my current location” again. If you previously chose Block, the browser may not show the prompt until you change that setting.';
+   if(e.code===2)message='Your device could not determine its location. Turn on Location Services/GPS and try again.';
+   if(e.code===3)message='Location request timed out. Move to an area with a clearer GPS signal and try again.';
+   setRouteError(message);setLocating(false);
+  },{enableHighAccuracy:true,timeout:20000,maximumAge:0});
  };
  return <div className="twale-booking-layout">
   <section className="twale-booking-panel">
