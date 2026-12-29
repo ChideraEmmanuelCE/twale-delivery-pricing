@@ -542,3 +542,9 @@
 @keyframes fare-modal-rise{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:560px){.fare-result-modal-backdrop{padding:13px;align-items:center}.fare-result-modal{padding:23px 17px;border-radius:16px;max-height:88dvh}.fare-result-modal-kicker{margin-bottom:19px}.fare-result-modal .fare-result-breakdown{gap:8px}.fare-result-modal .fare-result-breakdown>div{padding:12px 10px}.fare-result-modal .fare-result-breakdown b{font-size:13px}}
 @media(max-width:360px){.fare-result-modal-backdrop{padding:9px}.fare-result-modal{padding:21px 13px}.fare-result-modal .fare-result-breakdown{grid-template-columns:minmax(0,1fr)}}
+
+
+/* Reliable current-location tap target across Chromium and Safari */
+.fare-app .twale-current-location{position:relative;z-index:5;display:inline-flex;align-items:center;min-height:44px;padding:8px 10px;margin:8px 0 1px 24px;cursor:pointer;pointer-events:auto;-webkit-appearance:none;appearance:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.fare-app .twale-current-location:disabled{cursor:wait;pointer-events:none}
+.fare-app .twale-current-location:focus-visible{outline:2px solid #e8c94e;outline-offset:3px;border-radius:5px}
