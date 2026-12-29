@@ -404,3 +404,21 @@ footer>div>a:hover{color:var(--twale-yellow)}
 .fare-app .fare-calculator-foot span:first-child{display:flex;align-items:center;gap:7px;color:#59744f}
 .fare-app .fare-result-modal-backdrop{z-index:3000}
 @media(max-width:650px){.fare-app .fare-header{height:60px;padding:0 16px}.fare-app .fare-calculator-page{padding:24px 13px 20px}.fare-app .fare-calculator-heading{display:block;margin-bottom:17px}.fare-app .fare-calculator-heading h1{font-size:clamp(32px,9vw,38px);letter-spacing:-1.6px}.fare-app .fare-calculator-heading p{font-size:11px}.fare-app .fare-calculator-trust{margin-top:10px;padding:8px 11px;font-size:9px}}
+
+
+/* Standalone public calculator: fare estimate modal */
+.fare-result-modal-backdrop{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:#102317a8;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);z-index:3000}
+.fare-result-modal{position:relative;width:min(520px,100%);max-height:min(88vh,760px);overflow:auto;padding:clamp(22px,5vw,34px);border:1px solid #e0e8d8;border-radius:20px;background:#fffef9;box-shadow:0 28px 90px #071b0f55;color:#173b27}
+.fare-result-modal-close{position:absolute;top:15px;right:15px;display:grid;place-items:center;width:38px;height:38px;border:1px solid #e1e8dc;border-radius:50%;background:#f7f9f3;color:#35563c;cursor:pointer}
+.fare-result-modal-kicker{display:flex;align-items:center;gap:8px;margin:0 48px 26px 0;color:#617b4f;font-size:9px;font-weight:900;letter-spacing:1.3px}
+.fare-result-copy>span{color:#778a66;font-size:9px;font-weight:900;letter-spacing:1.7px}
+.fare-result-copy h2{margin:11px 0 7px;color:#173b27;font:850 clamp(42px,10vw,58px)/1 Manrope,'DM Sans',sans-serif;letter-spacing:-2px}
+.fare-result-copy p{margin:0;color:#71806d;font-size:12px}
+.fare-result-breakdown{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:25px 0 16px}
+.fare-result-breakdown>div{display:flex;flex-direction:column;gap:7px;padding:13px;border:1px solid #e3e9dd;border-radius:10px;background:#f8faf4}
+.fare-result-breakdown span{color:#788472;font-size:10px}
+.fare-result-breakdown b{color:#24442d;font-size:14px}
+.fare-estimate-disclaimer{display:block;color:#7c8777;font-size:9px;line-height:1.6}
+.fare-result-modal-done{width:100%;min-height:48px;margin-top:20px;border:0;border-radius:9px;background:#173b27;color:#fff;font-size:12px;font-weight:800;cursor:pointer}
+.fare-result-modal-done:hover{background:#245638}
+@media(max-width:430px){.fare-result-modal{padding:23px 18px;border-radius:16px}.fare-result-breakdown{gap:7px}.fare-result-breakdown>div{padding:11px}.fare-result-breakdown b{font-size:12px}}
