@@ -389,3 +389,18 @@ footer>div>a:hover{color:var(--twale-yellow)}
 .fare-calculator-foot span:first-child{display:flex;align-items:center;gap:7px;color:#486b3e;font-weight:800}
 @media(max-width:760px){.fare-calculator-heading{align-items:flex-start;flex-direction:column;gap:13px}.fare-calculator-trust{margin:0}.fare-result-card{grid-template-columns:1fr}.fare-result-breakdown{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.fare-header{padding:14px 17px}.fare-calculator-page{padding:28px 14px 25px}.fare-calculator-heading h1{font-size:35px;letter-spacing:-1.4px}.fare-calculator-heading p{font-size:12px}.fare-result-breakdown{gap:8px}.fare-result-breakdown>div{padding:11px}.fare-result-breakdown b{font-size:12px}.fare-calculator-foot{flex-direction:column;gap:8px}}
+
+/* Rebuilt standalone Twale fare calculator */
+.fare-app{min-height:100vh;background:#f4f6ef!important;color:#173b27!important;overflow-x:hidden}
+.fare-app .fare-header{position:sticky;top:0;z-index:1000;height:68px;padding:0 clamp(18px,6vw,82px);background:#fff;border-bottom:1px solid #e4e9df;box-shadow:0 4px 18px #173b2708}
+.fare-app .fare-header .brand{color:#173b27;font-size:23px}.fare-app .fare-header .brandmark{background:#173b27;color:#e8ca58;border-radius:10px}
+.fare-app .fare-calculator-page{width:min(1440px,100%);margin:0 auto;padding:clamp(28px,4vw,56px) clamp(16px,4.5vw,68px) 30px}
+.fare-app .fare-calculator-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin-bottom:23px}
+.fare-app .fare-calculator-heading>div:first-child>span{color:#788e65;font-size:9px;font-weight:850;letter-spacing:1.8px}
+.fare-app .fare-calculator-heading h1{margin:11px 0 9px;color:#173b27;font-size:clamp(34px,4.4vw,54px);line-height:1.04;letter-spacing:-2.4px}
+.fare-app .fare-calculator-heading p{max-width:600px;color:#6f7d6c;font-size:13px;line-height:1.7}
+.fare-app .fare-calculator-trust{display:inline-flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid #dfe7d8;border-radius:99px;background:#fff;color:#56734d;font-size:10px;white-space:nowrap}
+.fare-app .fare-calculator-foot{display:flex;justify-content:center;margin-top:22px;padding-top:16px;border-top:1px solid #e2e9dd;color:#778675;font-size:10px}
+.fare-app .fare-calculator-foot span:first-child{display:flex;align-items:center;gap:7px;color:#59744f}
+.fare-app .fare-result-modal-backdrop{z-index:3000}
+@media(max-width:650px){.fare-app .fare-header{height:60px;padding:0 16px}.fare-app .fare-calculator-page{padding:24px 13px 20px}.fare-app .fare-calculator-heading{display:block;margin-bottom:17px}.fare-app .fare-calculator-heading h1{font-size:clamp(32px,9vw,38px);letter-spacing:-1.6px}.fare-app .fare-calculator-heading p{font-size:11px}.fare-app .fare-calculator-trust{margin-top:10px;padding:8px 11px;font-size:9px}}
