@@ -422,3 +422,126 @@ footer>div>a:hover{color:var(--twale-yellow)}
 .fare-result-modal-done{width:100%;min-height:48px;margin-top:20px;border:0;border-radius:9px;background:#173b27;color:#fff;font-size:12px;font-weight:800;cursor:pointer}
 .fare-result-modal-done:hover{background:#245638}
 @media(max-width:430px){.fare-result-modal{padding:23px 18px;border-radius:16px}.fare-result-breakdown{gap:7px}.fare-result-breakdown>div{padding:11px}.fare-result-breakdown b{font-size:12px}}
+
+
+/* Twale quote modal: layered, tactile motion with no changes to fare logic. */
+.fare-app .fare-result-modal-backdrop{
+ background:radial-gradient(ellipse at 50% 45%,#183b2c88 0%,#08170fc7 72%);
+ backdrop-filter:blur(10px) saturate(1.12);
+ -webkit-backdrop-filter:blur(10px) saturate(1.12);
+ animation:twale-backdrop-in .28s ease-out both;
+}
+.fare-app .fare-result-modal{
+ isolation:isolate;
+ overflow:hidden auto;
+ border:1px solid #dce8d4;
+ border-radius:25px;
+ background:linear-gradient(155deg,#fffefb 0%,#f8fbf3 100%);
+ box-shadow:0 35px 110px #06170db0,0 0 0 1px #ffffff75 inset;
+ transform-origin:50% 62%;
+ animation:twale-quote-enter .58s cubic-bezier(.16,1,.3,1) both;
+}
+.fare-app .fare-result-modal:before{
+ content:"";
+ position:absolute;
+ z-index:-1;
+ top:0;left:0;right:0;height:5px;
+ background:linear-gradient(90deg,#173b27 0%,#c5a43d 48%,#438b58 100%);
+}
+.fare-app .fare-result-modal:after{
+ content:"";
+ position:absolute;
+ z-index:-1;
+ width:240px;height:240px;
+ top:-155px;right:-115px;
+ border-radius:50%;
+ background:radial-gradient(circle,#e9d88c55 0%,#e9d88c00 70%);
+ pointer-events:none;
+}
+.fare-app .fare-result-modal-close{
+ transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s;
+}
+.fare-app .fare-result-modal-close:hover{
+ transform:rotate(90deg);
+ background:#edf3e8;
+ border-color:#c7d8bd;
+}
+.fare-app .fare-result-modal-kicker{
+ animation:twale-modal-content-in .45s .10s both;
+}
+.fare-app .fare-result-copy{
+ animation:twale-modal-content-in .5s .16s both;
+}
+.fare-app .fare-result-copy h2{
+ display:inline-block;
+ position:relative;
+ color:#173b27;
+ text-shadow:0 5px 22px #173b2712;
+ animation:twale-fare-amount .72s .22s cubic-bezier(.16,1,.3,1) both;
+}
+.fare-app .fare-result-copy h2:after{
+ content:"";
+ display:block;
+ height:2px;
+ width:42%;
+ margin-top:8px;
+ border-radius:3px;
+ background:linear-gradient(90deg,#c5a43d,transparent);
+}
+.fare-app .fare-result-breakdown>div{
+ transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+ animation:twale-modal-content-in .45s both;
+}
+.fare-app .fare-result-breakdown>div:nth-child(1){animation-delay:.24s}
+.fare-app .fare-result-breakdown>div:nth-child(2){animation-delay:.30s}
+.fare-app .fare-result-breakdown>div:nth-child(3){animation-delay:.36s}
+.fare-app .fare-result-breakdown>div:nth-child(4){animation-delay:.42s}
+.fare-app .fare-result-breakdown>div:hover{
+ transform:translateY(-2px);
+ border-color:#cbd9bf;
+ box-shadow:0 8px 18px #173b270c;
+}
+.fare-app .fare-estimate-disclaimer{
+ animation:twale-modal-content-in .4s .45s both;
+}
+.fare-app .fare-result-modal-done{
+ position:relative;
+ overflow:hidden;
+ box-shadow:0 8px 18px #173b2720;
+ transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+ animation:twale-modal-content-in .45s .48s both;
+}
+.fare-app .fare-result-modal-done:after{
+ content:"";
+ position:absolute;top:-50%;bottom:-50%;left:-45%;width:28%;
+ transform:skewX(-22deg);
+ background:linear-gradient(90deg,transparent,#ffffff35,transparent);
+ transition:left .55s ease;
+}
+.fare-app .fare-result-modal-done:hover{
+ transform:translateY(-2px);
+ box-shadow:0 12px 24px #173b2730;
+}
+.fare-app .fare-result-modal-done:hover:after{left:125%}
+@keyframes twale-backdrop-in{from{opacity:0}to{opacity:1}}
+@keyframes twale-quote-enter{
+ 0%{opacity:0;transform:translateY(28px) scale(.94);filter:blur(5px)}
+ 65%{opacity:1;transform:translateY(-3px) scale(1.008);filter:blur(0)}
+ 100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+@keyframes twale-modal-content-in{from{opacity:0;transform:translateY(11px)}to{opacity:1;transform:translateY(0)}}
+@keyframes twale-fare-amount{0%{opacity:0;transform:translateY(12px) scale(.94)}70%{opacity:1;transform:translateY(-2px) scale(1.015)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:430px){
+ .fare-app .fare-result-modal{border-radius:21px;max-height:88dvh}
+ .fare-app .fare-result-modal-backdrop{padding:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ .fare-app .fare-result-modal-backdrop,.fare-app .fare-result-modal,
+ .fare-app .fare-result-modal-kicker,.fare-app .fare-result-copy,
+ .fare-app .fare-result-copy h2,.fare-app .fare-result-breakdown>div,
+ .fare-app .fare-estimate-disclaimer,.fare-app .fare-result-modal-done{
+  animation:none!important;filter:none!important
+ }
+ .fare-app .fare-result-modal-close,.fare-app .fare-result-breakdown>div,
+ .fare-app .fare-result-modal-done{transition:none!important}
+}
