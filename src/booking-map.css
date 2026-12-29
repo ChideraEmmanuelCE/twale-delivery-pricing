@@ -548,3 +548,9 @@
 .fare-app .twale-current-location{position:relative;z-index:5;display:inline-flex;align-items:center;min-height:44px;padding:8px 10px;margin:8px 0 1px 24px;cursor:pointer;pointer-events:auto;-webkit-appearance:none;appearance:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .fare-app .twale-current-location:disabled{cursor:wait;pointer-events:none}
 .fare-app .twale-current-location:focus-visible{outline:2px solid #e8c94e;outline-offset:3px;border-radius:5px}
+
+
+/* Keep the pickup controls above the Leaflet stacking layer in Chromium. */
+.fare-app .twale-booking-panel{position:relative;z-index:20;isolation:isolate;overflow:visible!important}
+.fare-app .twale-map-panel{position:relative;z-index:1}
+.fare-app .twale-current-location{position:relative;z-index:21;min-height:48px;padding:10px 12px;touch-action:manipulation;pointer-events:auto}
