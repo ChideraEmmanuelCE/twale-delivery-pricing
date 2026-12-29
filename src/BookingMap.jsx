@@ -11,6 +11,25 @@ const pickupIcon=pin('pickup','A'),dropIcon=pin('drop','B');
 function MapViewport({pickup,dropoff,route}) {
  const map=useMap();
  useEffect(()=>{
+  const container=map.getContainer();
+  let frame=0;
+  const refresh=()=>{
+   cancelAnimationFrame(frame);
+   frame=requestAnimationFrame(()=>map.invalidateSize({pan:false}));
+  };
+  const observer=typeof ResizeObserver!=='undefined'?new ResizeObserver(refresh):null;
+  if(observer)observer.observe(container);
+  window.addEventListener('resize',refresh,{passive:true});
+  window.addEventListener('orientationchange',refresh,{passive:true});
+  refresh();
+  return()=>{
+   cancelAnimationFrame(frame);
+   observer?.disconnect();
+   window.removeEventListener('resize',refresh);
+   window.removeEventListener('orientationchange',refresh);
+  };
+ },[map]);
+ useEffect(()=>{
   if(pickup&&dropoff){
    const bounds=L.latLngBounds([ [pickup.lat,pickup.lon],[dropoff.lat,dropoff.lon] ]);
    if(route?.coords?.length)route.coords.forEach(point=>bounds.extend(point));
