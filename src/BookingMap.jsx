@@ -28,7 +28,7 @@ function AddressInput({label,value,onChange,onSelect,kind,placeholder}) {
  </div>;
 }
 
-function RouteLines({coords}){return coords?.length>1?<><Polyline positions={coords} pathOptions={{color:'#173d2a',weight:10,opacity:.28,lineCap:'round'}}/><Polyline positions={coords} pathOptions={{color:'#d8b94e',weight:5,opacity:1,lineCap:'round'}}/></>:null}
+function RouteLines({coords}){return coords?.length>1?<><Polyline positions={coords} pathOptions={{color:'#173d2a',weight:10,opacity:.24,lineCap:'round'}}/><Polyline positions={coords} className="twale-route-line" pathOptions={{color:'#c5a43d',weight:5,opacity:1,lineCap:'round'}}/></>:null}
 
 export default function BookingMap({from,to,setFrom,setTo,onPointsChange,onRouteChange,onSubmit,busy,submitLabel='Calculate fare',submitDisabled=false,footnote='Your estimate uses the current Twale rate and mapped driving distance.'}) {
  const [pickup,setPickup]=useState(null),[dropoff,setDropoff]=useState(null),[route,setRoute]=useState(null),[routeBusy,setRouteBusy]=useState(false),[locating,setLocating]=useState(false),[locationMessage,setLocationMessage]=useState(''),[locationState,setLocationState]=useState('idle');
